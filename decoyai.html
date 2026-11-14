@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>DecoyAI | Stephanie Ho</title>
+  <meta name="description" content="DecoyAI, AI that turns the tables on phone and messaging scammers. Supported by HKSTP.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <style>
+    :root { --bg: #0d1117; --surface: #11171f; --line: #1f2833; --ink: #e6edf3; --ink-2: #9aa6b2; --ink-3: #5c6b78; }
+    body {
+      background:
+        repeating-linear-gradient(0deg, rgba(57,255,159,.025) 0 1px, transparent 1px 4px),
+        var(--bg);
+    }
+    .nav { background: rgba(13,17,23,.85); }
+    .nav .brand, .eyebrow { font-family: var(--mono); }
+    .eyebrow { color: var(--decoy-glow); }
+    .cs-hero h1 { font-family: var(--mono); font-size: clamp(2.6rem, 8vw, 5rem); }
+    .cs-hero h1 .cursor { color: var(--decoy-glow); animation: blink 1s steps(1) infinite; }
+    .cs-hero h1:hover .t { display: inline-block; animation: glitch .4s steps(2) infinite; }
+    @keyframes blink { 50% { opacity: 0; } }
+    .supported { display: inline-flex; align-items: flex-end; gap: 12px; margin-bottom: 26px; }
+    .supported .label { font-family: var(--mono); font-size: .78rem; line-height: 1; color: var(--ink-3); text-transform: uppercase; letter-spacing: .1em; margin-bottom: 7px; }
+    .supported .logo-box { display: block; }
+    .supported .logo-box img { height: 40px; width: auto; }
+    .supported .logo-box .fb { display: none; font-weight: 700; color: var(--ink); font-size: .9rem; }
+    .supported .logo-box.fallback .fb { display: block; }
+    .btn.primary { background: var(--decoy-glow); border-color: var(--decoy-glow); color: #0d1117; }
+    .btn.ghost { color: var(--ink); border-color: #384350; }
+    .card { background: var(--surface); }
+    .card h3 { font-family: var(--mono); font-size: 1rem; color: var(--decoy-glow); }
+    .redacted { margin-top: 32px; border: 1px solid #2b3642; border-radius: 10px; background: #0a0e13; font-family: var(--mono); font-size: .9rem; overflow: hidden; }
+    .redacted .bar { padding: 8px 14px; border-bottom: 1px solid #1f2833; color: var(--ink-3); }
+    .redacted .body { padding: 20px 16px; color: var(--ink-2); display: grid; gap: 10px; }
+    .redacted .blk { display: inline-block; height: .95em; vertical-align: middle; background: #2b3642; border-radius: 2px; }
+    .redacted .g { color: var(--decoy-glow); }
+    .note { border-left: 2px solid var(--decoy-glow); padding: 4px 0 4px 16px; color: var(--ink-2); font-size: .95rem; }
+    footer { background: transparent; color: var(--ink-3); }
+  </style>
+</head>
+<body data-glitch-in>
+
+<nav class="nav">
+  <div class="wrap">
+    <a class="brand" href="index.html">stephanie.ho</a>
+    <ul>
+      <li><a href="index.html#work">Work</a></li>
+      <li><a href="hkjetso.html">HKJetso</a></li>
+      <li><a href="index.html#contact">Contact</a></li>
+    </ul>
+  </div>
+</nav>
+
+<header class="cs-hero">
+  <div class="wrap">
+    <a class="back" href="index.html#work">&larr; All work</a>
+    <div class="eyebrow" style="margin-top:28px">// project &middot; GeNew</div>
+    <div class="supported">
+      <span class="label">Supported by</span>
+      <span class="logo-box"><img src="assets/hkstp-logo.png" alt="HKSTP logo" onerror="this.parentNode.classList.add('fallback');this.remove()"><span class="fb">HKSTP</span></span>
+    </div>
+    <h1><span class="t">DecoyAI</span><span class="cursor">_</span></h1>
+    <p class="lede">AI that turns the tables on phone and messaging scammers.</p>
+    <dl class="facts-row three">
+      <div><dt>My role</dt><dd>Software engineer: system architecture and voice AI</dd></div>
+      <div><dt>Timeline</dt><dd>Sep 2026 &ndash; present</dd></div>
+      <div><dt>Status</dt><dd>In development. No public demo yet</dd></div>
+    </dl>
+  </div>
+</header>
+
+<section>
+  <div class="wrap">
+    <div class="eyebrow">// the problem</div>
+    <h2>Scams keep finding the most vulnerable people</h2>
+    <p class="muted" style="max-width:62ch">Phone and messaging scams keep targeting Hong Kong's elderly, students, and job seekers. DecoyAI is our answer: AI built to fight back, so fewer real people end up on the other end of the line.</p>
+
+    <div class="redacted" aria-label="Details withheld">
+      <div class="bar">how_it_works.md</div>
+      <div class="body">
+        <div><span class="g">&gt;</span> status: <span class="g">CLASSIFIED</span></div>
+        <div><span class="blk" style="width:72%"></span></div>
+        <div><span class="blk" style="width:54%"></span></div>
+        <div><span class="blk" style="width:63%"></span></div>
+        <div><span class="g">&gt;</span> more details coming soon_</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section style="border-top:1px solid var(--line)">
+  <div class="wrap">
+    <div class="eyebrow">// my role</div>
+    <h2>What I work on</h2>
+    <div class="grid2">
+      <div class="card"><h3>&gt; architecture</h3><p>Designing how DecoyAI's AI components work together.</p></div>
+      <div class="card"><h3>&gt; voice AI</h3><p>Building a Cantonese voice experience for Hong Kong users.</p></div>
+    </div>
+    <p class="note" style="margin-top:32px">We're keeping the details private for now. I'm happy to talk about my work on DecoyAI in an interview.</p>
+    <div class="btn-row" style="margin-top:24px">
+      <a class="btn primary" href="index.html#contact">Get in touch</a>
+      <a class="btn ghost" href="hkjetso.html">&larr; HKJetso case study</a>
+    </div>
+  </div>
+</section>
+
+<footer><div class="wrap">&copy; 2026 Stephanie Ho &middot; <a href="index.html" style="color:var(--ink-2)">Home</a></div></footer>
+<script src="glitch.js"></script>
+</body>
+</html>

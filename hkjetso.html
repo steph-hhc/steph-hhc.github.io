@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>HKJetso Case Study | Stephanie Ho</title>
+  <meta name="description" content="How I built HKJetso, a map-based deals platform for Hong Kong's small merchants: React, Supabase, QR redemption, and recommendations.">
+  <meta property="og:image" content="assets/hkj-hero.webp">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <style>
+    :root { --bg: #f6faf6; --line: #dcebdf; --ink: #10261a; --ink-2: #3f5747; --ink-3: #6f8676; }
+    .nav { background: color-mix(in srgb, var(--bg) 88%, transparent); }
+    .eyebrow { color: var(--hkj); }
+    .cs-hero { background: linear-gradient(180deg, var(--hkj-soft), var(--bg)); }
+    .btn.primary { background: var(--hkj); border-color: var(--hkj); }
+    .btn.ghost { border-color: var(--hkj); color: var(--hkj); }
+    .stat { color: var(--hkj); }
+    .band { background: #10261a; color: #e9f5ec; }
+    .band h2 { color: #fff; }
+    .band .muted { color: #a9c3b0; }
+    .band .checklist li::before { color: #6fdc8c; }
+    .band .card { background: #173322; border-color: #24452f; }
+    .band .card h3 { color: #fff; }
+    .band .card p { color: #a9c3b0; }
+    .pill { display:inline-block; font-size:.8rem; font-weight:600; padding:4px 12px; border-radius:999px; background:#fff; color:var(--hkj); border:1px solid var(--line); margin:0 6px 8px 0; }
+  </style>
+</head>
+<body>
+
+<nav class="nav">
+  <div class="wrap">
+    <a class="brand" href="index.html">Stephanie Ho</a>
+    <ul>
+      <li><a href="index.html#work">Work</a></li>
+      <li><a href="decoyai.html" data-glitch="&gt; entering decoy mode...">DecoyAI</a></li>
+      <li><a href="index.html#contact">Contact</a></li>
+    </ul>
+  </div>
+</nav>
+
+<header class="cs-hero">
+  <div class="wrap">
+    <a class="back" href="index.html#work">&larr; All work</a>
+    <div class="eyebrow" style="margin-top:28px">Case study &middot; GeNew</div>
+    <h1>HKJetso</h1>
+    <p class="lede">A map that shows what's on offer near you right now. Small Hong Kong merchants publish verified coupons or deals, and shoppers find them by walking past.</p>
+    <div class="btn-row" style="margin-top:24px">
+      <a class="btn primary" href="https://hkjetso.net/en/home" target="_blank" rel="noopener">Visit hkjetso.net</a>
+      <a class="btn ghost" href="#demo">Watch the demo</a>
+    </div>
+    <dl class="facts-row three">
+      <div><dt>My role</dt><dd>Co-founder, software engineer (web app and backend)</dd></div>
+      <div><dt>Timeline</dt><dd>Jan 2026 &ndash; present</dd></div>
+      <div><dt>Stack</dt><dd>React, Supabase, Metarank</dd></div>
+    </dl>
+    <div class="figure"><img src="assets/hkj-hero.webp" alt="HKJetso app shown on two phones, with the tagline 'Hong Kong's best deals, near you'" loading="lazy"></div>
+  </div>
+</header>
+
+<section>
+  <div class="wrap">
+    <div class="eyebrow">The problem</div>
+    <h2>"You run a promo. Nobody walks in."</h2>
+    <p class="muted" style="max-width:62ch">Small shops promote across Instagram, Xiaohongshu, Facebook, and flyers, but the people walking past never see it. Deals are scattered, codes expire, and the shop next door stays invisible. We surveyed both sides before writing any code.</p>
+    <div class="grid3">
+      <div class="card"><div class="stat">74%</div><p>of local stores struggle to attract nearby customers consistently (20 of 27 surveyed).</p></div>
+      <div class="card"><div class="stat">47%</div><p>of people hunting deals can't tell what's on offer nearby right now (97 of 288 surveyed).</p></div>
+      <div class="card"><div class="stat">56%</div><p>of stores said they were likely to join a free trial if we brought nearby customers to the door.</p></div>
+    </div>
+    <p class="caption">Source: HKJetso surveys of 27 Hong Kong local stores and 288 people looking for local discounts.</p>
+  </div>
+</section>
+
+<section style="background:#fff;border-top:1px solid var(--line);border-bottom:1px solid var(--line)">
+  <div class="wrap">
+    <div class="eyebrow">The product</div>
+    <h2>Map first. Verified. Every category.</h2>
+    <div class="grid3">
+      <div class="card"><h3>Map-first discovery</h3><p>Open it and the answer is on screen: what's around you, what's live, and how far away it is.</p></div>
+      <div class="card"><h3>Verified, with dates</h3><p>Every coupon shows its terms, source, and expiry. Expired deals come down the same day.</p></div>
+      <div class="card"><h3>Beyond food</h3><p>Cafes and cha chaan tengs, plus beauty, supermarkets, home appliances, and local retail.</p></div>
+    </div>
+    <div class="figure"><img src="assets/hkj-screens.webp" alt="Four HKJetso app screens: map view, category grid, recommended offers, and a coupon detail" loading="lazy"></div>
+    <p class="caption">App screens: built-in map, merchants by category, personalized recommendations, and coupon details.</p>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap">
+    <div class="eyebrow" style="color:#6fdc8c">What I built</div>
+    <h2>The web app and the backend behind it</h2>
+    <p class="muted" style="max-width:62ch">I developed HKJetso's React web app and its Supabase backend. Most of it I had never built before, so I learned each piece as the product needed it.</p>
+    <div class="grid3">
+      <div class="card"><h3>Merchant wallets and withdrawals</h3><p>Balances that merchants can track and withdraw from.</p></div>
+      <div class="card"><h3>QR coupon redemption</h3><p>Shoppers show a QR code in store; merchants scan it to redeem, which gives them redemption tracking.</p></div>
+      <div class="card"><h3>Recommendations with Metarank</h3><p>Ranks nearby offers for each user so smaller shops get discovered, not only famous ones.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="demo">
+  <div class="wrap">
+    <div class="eyebrow">Demo</div>
+    <h2>See it in action</h2>
+    <div class="video">
+      <iframe src="https://www.youtube-nocookie.com/embed/eLN85PNr9Dw" title="HKJetso CUPP demo video" loading="lazy" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+    </div>
+  </div>
+</section>
+
+<section style="background:#fff;border-top:1px solid var(--line);border-bottom:1px solid var(--line)">
+  <div class="wrap">
+    <div class="eyebrow">Positioning and model</div>
+    <h2>Built for Hong Kong's small shops</h2>
+    <p class="muted" style="max-width:62ch">Review sites, group-buying apps, and cashback platforms each cover part of the problem. HKJetso combines real-time nearby alerts, multi-category local deals, and merchant redemption tracking. Shoppers use it free. Merchants list for free and pay a fixed monthly fee for priority placement, not a cut of every order.</p>
+    <div class="figure"><img src="assets/hkj-compare.webp" alt="Feature comparison of HKJetso against Dianping, Groupon, OpenRice, and ShopBack" loading="lazy"></div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="eyebrow">Recognition</div>
+    <h2>Where it's been recognized</h2>
+    <div style="margin-top:16px">
+      <span class="pill">Cyberport University Partnership Programme: finalist</span>
+      <span class="pill">HKICT Awards 2026 Student Innovation Award: shortlisted</span>
+      <span class="pill">PolyU Ideation Funding Scheme 2025/26: funded</span>
+    </div>
+    <div class="btn-row" style="margin-top:32px">
+      <a class="btn primary" href="https://hkjetso.net/en/home" target="_blank" rel="noopener">Visit hkjetso.net</a>
+      <a class="btn ghost" href="decoyai.html" data-glitch="&gt; entering decoy mode...">Next: DecoyAI &rarr;</a>
+    </div>
+  </div>
+</section>
+
+<footer style="background:#10261a;padding-top:32px"><div class="wrap">&copy; 2026 Stephanie Ho &middot; <a href="index.html" style="color:#a9c3b0">Home</a></div></footer>
+<script src="glitch.js"></script>
+</body>
+</html>
